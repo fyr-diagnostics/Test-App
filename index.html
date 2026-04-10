@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' blob:; script-src 'self' 'unsafe-eval' https://cdn.plot.ly https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;" />
+  <title>FYR Figure Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="data:image/png;base64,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" alt="FYR" class="fyr-logo" />
+    </div>
+
+    <section class="sidebar-section">
+      <h3 class="section-title">Data</h3>
+      <button id="btn-load" class="btn btn-primary">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z"/></svg>
+        Load File
+      </button>
+      <p id="file-name" class="file-label">Demo data loaded</p>
+      <p id="data-summary" class="data-summary"></p>
+    </section>
+
+    <section class="sidebar-section" id="section-chart-type">
+      <h3 class="section-title">Chart Type</h3>
+      <div class="chart-type-grid">
+        <button class="chart-btn active" data-type="heatmap">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 3h4v4H3zm5 0h4v4H8zm5 0h4v4h-4zM3 8h4v4H3zm5 0h4v4H8zm5 0h4v4h-4zM3 13h4v4H3zm5 0h4v4H8zm5 0h4v4h-4z"/></svg>
+          Heatmap
+        </button>
+        <button class="chart-btn" data-type="line">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,15 7,8 11,12 16,4 18,6"/></svg>
+          Line
+        </button>
+        <button class="chart-btn" data-type="scatter">
+          <svg viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="14" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="13" cy="12" r="1.5"/><circle cx="16" cy="5" r="1.5"/></svg>
+          Scatter
+        </button>
+        <button class="chart-btn" data-type="bar">
+          <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="10" width="3" height="8"/><rect x="7" y="6" width="3" height="12"/><rect x="12" y="3" width="3" height="15"/><rect x="17" y="8" width="3" height="10"/></svg>
+          Bar
+        </button>
+        <button class="chart-btn" data-type="histogram">
+          <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="12" width="3" height="6"/><rect x="6" y="7" width="3" height="11"/><rect x="10" y="4" width="3" height="14"/><rect x="14" y="9" width="3" height="9"/></svg>
+          Histogram
+        </button>
+      </div>
+    </section>
+
+    <section class="sidebar-section" id="section-columns">
+      <h3 class="section-title">Columns</h3>
+      <div id="column-controls"></div>
+    </section>
+
+    <section class="sidebar-section" id="section-appearance">
+      <h3 class="section-title">Appearance</h3>
+      <label class="field-label">Title</label>
+      <input id="chart-title" class="text-input" type="text" placeholder="Chart title…" />
+      <div id="colorscale-row" class="field-group">
+        <label class="field-label">Color Scale</label>
+        <select id="colorscale" class="select-input">
+          <option value="Viridis">Viridis</option>
+          <option value="Plasma">Plasma</option>
+          <option value="Inferno">Inferno</option>
+          <option value="Magma">Magma</option>
+          <option value="Cividis">Cividis</option>
+          <option value="RdBu">RdBu (diverging)</option>
+          <option value="YlOrRd">YlOrRd</option>
+          <option value="Blues">Blues</option>
+        </select>
+      </div>
+      <label class="field-label">Theme</label>
+      <select id="theme" class="select-input">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </section>
+
+    <section class="sidebar-section" id="section-export">
+      <h3 class="section-title">Export</h3>
+      <div class="export-row">
+        <button id="btn-export-png" class="btn btn-export">PNG</button>
+        <button id="btn-export-svg" class="btn btn-export">SVG</button>
+      </div>
+    </section>
+
+    <div class="sidebar-footer">
+      <span id="status-msg" class="status-msg"></span>
+    </div>
+  </aside>
+
+  <main class="canvas">
+    <div id="empty-state" class="empty-state" style="display:none">
+      <p>Load a CSV or Excel file to get started</p>
+    </div>
+    <div id="plot-container"></div>
+  </main>
+
+  <input type="file" id="file-input" accept=".csv,.tsv,.xlsx,.xls" style="display:none" />
+
+  <script>
+    function loadScript(src, fallback) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => {
+          if (fallback) {
+            const s2 = document.createElement('script');
+            s2.src = fallback;
+            s2.onload = resolve;
+            s2.onerror = reject;
+            document.head.appendChild(s2);
+          } else reject(new Error('Failed to load: ' + src));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    window._libsReady = Promise.all([
+      loadScript('vendor/plotly.min.js',    'https://cdn.plot.ly/plotly-2.29.1.min.js'),
+      loadScript('vendor/papaparse.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js'),
+      loadScript('vendor/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'),
+    ]);
+  </script>
+  <script src="renderer.js" defer></script>
+</body>
+</html>

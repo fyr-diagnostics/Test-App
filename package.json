@@ -1,0 +1,12 @@
+{
+  "name": "figure-generator",
+  "version": "1.0.0",
+  "description": "FYR desktop app for generating heatmaps and charts",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^29.0.0"
+  }
+}
